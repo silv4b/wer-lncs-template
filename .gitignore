@@ -322,6 +322,15 @@ TSWLatexianTemp*
 # standalone packages
 *.sta
 
+# zip gerado para upload no Overleaf
+overleaf.zip
+
+# gerado pela classe llncs a partir dos comandos \Description
+DescriptionTexts.txt
+
+# PDF compilado
+/main.pdf
+
 # Makeindex log files
 *.lpz
 

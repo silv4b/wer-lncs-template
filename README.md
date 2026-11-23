@@ -12,7 +12,7 @@ Repositório para escrever um artigo no formato **LNCS (Lecture Notes in Compute
 | `authors.tex`               | Autores, afiliações, e-mails e ORCID                                                 |
 | `sections/*.tex`            | Conteúdo do artigo, uma seção por arquivo                                            |
 | `references.bib`            | Base de referências no formato BibTeX                                                |
-| `fig1.eps`                  | Figura de exemplo                                                                    |
+| `figures/`                  | Figuras do artigo (ex.: `fig1.eps`)                                                  |
 | `llncs.cls`                 | Classe LaTeX da LNCS (não editar)                                                    |
 | `splncs04.bst`              | Estilo BibTeX da LNCS (não editar)                                                   |
 | `llncsdoc.pdf`              | Documentação oficial da classe                                                       |
@@ -23,6 +23,67 @@ Repositório para escrever um artigo no formato **LNCS (Lecture Notes in Compute
 - Distribuição LaTeX com `pdflatex` e `bibtex` (MiKTeX, TeX Live ou MacTeX).
 - `latexmk` (já vem nas distribuições acima) — recomendado.
 - Editor com suporte a LaTeX (VS Code + LaTeX Workshop, TeXstudio, Overleaf etc.).
+
+## Ambiente local recomendado
+
+Para compilar e editar o repositório localmente:
+
+- **[MiKTeX](https://miktex.org/)** — distribuição LaTeX para Windows que fornece `pdflatex`, `bibtex` e `latexmk`. Instala pacotes sob demanda. Durante a instalação, deixe habilitada a opção de instalar pacotes automaticamente.
+- **[LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop)** — extensão do VS Code para compilar, visualizar o PDF, navegar pelo código e mostrar erros. Já usa `latexmk` por padrão, o mesmo comando descrito abaixo.
+- **[LaTeX language support](https://marketplace.visualstudio.com/items?itemName=torn4dom4n.latex-support)** — realce de sintaxe, snippets e suporte à linguagem LaTeX no VS Code.
+
+Passos:
+
+1. Instale o MiKTeX.
+2. No VS Code, instale as duas extensões (painel *Extensions* → buscar pelo nome ou abrir os links acima).
+3. Abra a pasta do repositório no VS Code e edite `main.tex`.
+4. Compile com `Ctrl+Alt+B` (LaTeX Workshop) ou pelo comando `latexmk -pdf main.tex` no terminal. O PDF abre na aba lateral com `Ctrl+Alt+V`.
+
+## Pacotes necessários
+
+Todos os pacotes abaixo vêm em uma instalação completa de TeX Live/MiKTeX. O MiKTeX instala automaticamente o que faltar; no TeX Live, use `tlmgr install <pacote>`.
+
+Carregados diretamente em `main.tex`:
+
+| Pacote                       | Para quê                                                        |
+| ---------------------------- | --------------------------------------------------------------- |
+| `llncs` (local, `llncs.cls`) | Classe do documento no formato LNCS                             |
+| `fontenc` (`T1`)             | Codificação de fonte T1, exigida pela Springer                  |
+| `amsmath`                    | Ambientes e comandos matemáticos; deve vir antes de `newtxmath` |
+| `newtxtext`                  | Fonte Times Roman para o texto                                  |
+| `newtxmath` (`varvw`)        | Fonte matemática compatível com Times                           |
+| `graphicx`                   | Inclusão de figuras (`\includegraphics`)                        |
+
+Carregados automaticamente pela classe `llncs` (não precisa declarar):
+
+| Pacote     | Para quê                                  |
+| ---------- | ----------------------------------------- |
+| `article`  | Classe base                               |
+| `multicol` | Listas de participantes e índice          |
+| `aliascnt` | Contadores de teoremas e ambientes afins  |
+
+Também são usados:
+
+- **BibTeX** com o estilo `splncs04.bst` (local) para a bibliografia.
+- `DescriptionTexts.txt`, gerado pela classe a partir dos comandos `\Description` das figuras.
+
+Opcional, já comentado no preâmbulo de `main.tex`:
+
+- `hyperref` + `color` — para URLs em azul e links clicáveis no PDF.
+
+Exemplo para habilitar hiperlinks azuis, sem caixas ao redor. Coloque no preâmbulo de `main.tex`, depois de `graphicx` e antes de `\begin{document}` (`hyperref` deve ser um dos últimos pacotes):
+
+```latex
+\usepackage{color}
+\renewcommand\UrlFont{\color{blue}\rmfamily}
+\urlstyle{rm}
+\usepackage[colorlinks=true,
+            linkcolor=blue,
+            urlcolor=blue,
+            citecolor=blue]{hyperref}
+```
+
+Com isso, referências internas (`\ref`), citações (`\cite`) e URLs ficam clicáveis e em azul. Para desligar as caixas, `colorlinks=true` é essencial; para voltar ao padrão, comente o bloco.
 
 ## Compilar
 
@@ -50,6 +111,22 @@ latexmk -C main.tex
 ```
 
 > Use sempre `main.tex` como arquivo raiz. Os arquivos em `sections/` e `authors.tex` já apontam para ele pela diretiva `% !TEX root`.
+
+## Gerar pacote para o Overleaf
+
+O script `make-overleaf-zip.bat` monta um `overleaf.zip` limpo, só com os arquivos necessários para compilar no Overleaf:
+
+```bat
+.\make-overleaf-zip.bat
+```
+
+Incluídos: `main.tex`, `authors.tex`, `sections/`, `references.bib`, `figures/`, `llncs.cls`, `splncs04.bst` e `README.md`.
+
+Ficam de fora os artefatos gerados (`main.aux`, `.bbl`, `.blg`, `.fls`, `.fdb_latexmk`, `.log`, `.synctex.gz`, `main.pdf`, `fig1-eps-converted-to.pdf`, `DescriptionTexts.txt`) e os arquivos do pacote LNCS não usados na compilação (`llncsdoc.pdf`, `readme.txt`, `history.txt`).
+
+No Overleaf, use **New Project → Upload Project**, envie o zip e confirme `main.tex` como *Main document*. Rode o script de novo depois de mudanças. O `overleaf.zip` está no `.gitignore`.
+
+Requer Windows 10 (1803+) ou mais recente, pelo `tar` nativo. Nada de Linux/macOS é necessário.
 
 ## Título, autores e abstract
 
@@ -132,7 +209,7 @@ Figura:
 \end{figure}
 ```
 
-Referencie com `Fig.~\ref{fig:minha}`. Prefira figuras vetoriais (EPS ou PDF); evite imagens rasterizadas para diagramas. Mantenha os arquivos de figura na raiz ou em uma pasta própria (ajustando o caminho no `\includegraphics`).
+Referencie com `Fig.~\ref{fig:minha}`. Prefira figuras vetoriais (EPS ou PDF); evite imagens rasterizadas para diagramas. Coloque os arquivos em `figures/` e passe só o nome no `\includegraphics` — o `main.tex` já define `\graphicspath{{figures/}}`.
 
 Tabela: legenda **acima** da tabela e `\label` logo após o `\caption`. Veja o exemplo em `sections/01-introducao.tex`.
 

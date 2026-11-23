@@ -1,0 +1,74 @@
+% This is main.tex, a sample chapter demonstrating the
+% LLNCS macro package for Springer Computer Science proceedings;
+% Version 2.25 of 2026/09/03
+%
+\documentclass[runningheads,orivec]{llncs}
+%
+\usepackage[T1]{fontenc}
+% T1 fonts will be used to generate the final print and online PDFs,
+% so please use T1 fonts in your manuscript whenever possible.
+% Other font encondings may result in incorrect characters.
+%
+
+\usepackage{amsmath}         % before newtxmath, avoids \vec redefinition warning
+\usepackage{newtxtext}       %
+\usepackage[varvw]{newtxmath}       % selects Times Roman as basic font
+
+\usepackage{graphicx}
+% Used for displaying a sample figure. If possible, figure files should
+% be included in EPS format.
+%
+% If you use the hyperref package, please uncomment the following two lines
+% to display URLs in blue roman font according to Springer's eBook style:
+%\usepackage{color}
+%\renewcommand\UrlFont{\color{blue}\rmfamily}
+%\urlstyle{rm}
+%
+\begin{document}
+%
+\title{Contribution Title}
+%
+%\titlerunning{Abbreviated paper title}
+% If the paper title is too long for the running head, you can set
+% an abbreviated paper title here
+%
+\input{authors}
+%
+\maketitle              % typeset the header of the contribution
+%
+\begin{abstract}
+    The abstract should briefly summarize the contents of the paper in
+    150--250 words.
+
+    \keywords{First keyword  \and Second keyword \and Another keyword.}
+\end{abstract}
+%
+%
+%
+\input{sections/01-introducao}
+
+\begin{credits}
+    \subsubsection{\ackname} A bold run-in heading in small font size at the end of the paper is
+    used for general acknowledgments, for example: This study was funded
+    by X (grant number Y).
+
+    \subsubsection{\discintname}
+    It is now necessary to declare any competing interests or to specifically
+    state that the authors have no competing interests. Please place the
+    statement with a bold run-in heading in small font size beneath the
+    (optional) acknowledgments\footnote{If EquinOCS, our proceedings submission
+        system, is used, then the disclaimer can be provided directly in the system.},
+    for example: The authors have no competing interests to declare that are
+    relevant to the content of this article. Or: Author A has received research
+    grants from Company W. Author B has received a speaker honorarium from
+    Company X and owns stock in Company Y. Author C is a member of committee Z.
+\end{credits}
+%
+% ---- Bibliography ----
+%
+% BibTeX users should specify bibliography style 'splncs04'.
+% References will then be sorted and formatted in the correct style.
+%
+\bibliographystyle{splncs04}
+\bibliography{references}
+\end{document}
